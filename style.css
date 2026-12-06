@@ -1,0 +1,126 @@
+:root {
+  color-scheme: dark;
+  --bg: #121413;
+  --panel: #1b1e1b;
+  --line: #333933;
+  --muted: #a9b2a8;
+  --text: #edf0e9;
+  --accent: #d5fb76;
+  font: 16px/1.55 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, textarea { font: inherit; }
+button, a, textarea, input { outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); }
+a { color: var(--accent); text-underline-offset: 4px; }
+.muted { color: var(--muted); font-size: .8rem; }
+.topbar {
+  min-height: 64px;
+  padding: 12px max(24px, calc((100% - 1250px) / 2));
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 700; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #171d11;
+  font-size: .75rem;
+}
+main { max-width: 1298px; margin: auto; padding: 0 24px; }
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  padding: 48px 0 28px;
+}
+h1 { margin: 0; font-size: clamp(2rem, 4.8vw, 3.9rem); line-height: 1.16; letter-spacing: -.045em; }
+h1 em { font-style: normal; color: var(--accent); }
+.intro p { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+.actions, .preview-actions { display: flex; align-items: center; gap: 10px; }
+button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 13px;
+  color: var(--text);
+  background: var(--panel);
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: .85rem;
+}
+button:hover { border-color: var(--muted); }
+.workspace { display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; gap: 16px; }
+.panel { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--line);
+}
+h2 { margin: 0; font-size: 1rem; }
+#sections { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 20px 0; }
+#sections button[aria-pressed="true"] { color: var(--accent); background: #28341c; border-color: #59723c; }
+fieldset { margin: 0; border: 0; min-width: 0; padding: 18px 20px 22px; }
+fieldset[hidden] { display: none; }
+.field + .field { margin-top: 15px; }
+.field label { display: block; margin: 0 0 4px; font-size: .88rem; font-weight: 700; }
+.field p { color: var(--muted); margin: 0 0 6px; font-size: .76rem; }
+input, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: #141714;
+  color: var(--text);
+  font-size: .86rem;
+}
+textarea { resize: vertical; min-height: 66px; }
+.preview { position: sticky; top: 14px; }
+.format { color: var(--accent); font: .73rem Consolas, monospace; }
+#prompt-output {
+  width: calc(100% - 32px);
+  height: clamp(280px, 51vh, 540px);
+  margin: 16px 16px 0;
+  padding: 14px;
+  font: .85rem/1.7 Consolas, "Microsoft YaHei", monospace;
+}
+.preview-actions { justify-content: space-between; padding: 13px 16px 16px; }
+.preview-actions p { margin: 0; color: var(--muted); font-size: .75rem; }
+.primary { color: #171d11; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+.primary:hover { background: #e4ffa6; border-color: #e4ffa6; }
+footer { margin: 24px 0; color: var(--muted); font-size: .78rem; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: 1fr; }
+  .preview { position: static; }
+  .intro { flex-direction: column; align-items: start; padding-top: 26px; }
+}
+@media (max-width: 420px) {
+  main, .topbar { padding-right: 14px; padding-left: 14px; }
+  .panel-head, #sections, fieldset { padding-right: 14px; padding-left: 14px; }
+}
