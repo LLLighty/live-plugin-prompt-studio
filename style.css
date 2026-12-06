@@ -13,8 +13,8 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-button, input, textarea { font: inherit; }
-button, a, textarea, input { outline-offset: 4px; }
+button, input, textarea, select { font: inherit; }
+button, a, textarea, input, select { outline-offset: 4px; }
 :focus-visible { outline: 2px solid var(--accent); }
 a { color: var(--accent); text-underline-offset: 4px; }
 .muted { color: var(--muted); font-size: .8rem; }
@@ -50,7 +50,8 @@ h1 { margin: 0; font-size: clamp(2rem, 4.8vw, 3.9rem); line-height: 1.16; letter
 h1 em { font-style: normal; color: var(--accent); }
 .intro p { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
 .actions, .preview-actions { display: flex; align-items: center; gap: 10px; }
-button {
+.actions { flex-wrap: wrap; }
+button, select {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px 13px;
@@ -60,7 +61,7 @@ button {
   white-space: nowrap;
   font-size: .85rem;
 }
-button:hover { border-color: var(--muted); }
+button:hover, select:hover { border-color: var(--muted); }
 .workspace { display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; gap: 16px; }
 .panel { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
 .panel-head {
@@ -72,8 +73,9 @@ button:hover { border-color: var(--muted); }
   border-bottom: 1px solid var(--line);
 }
 h2 { margin: 0; font-size: 1rem; }
-#sections { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 20px 0; }
-#sections button[aria-pressed="true"] { color: var(--accent); background: #28341c; border-color: #59723c; }
+#sections, .switcher { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 20px 0; }
+.switcher { padding-inline: 16px; }
+button[aria-pressed="true"] { color: var(--accent); background: #28341c; border-color: #59723c; }
 fieldset { margin: 0; border: 0; min-width: 0; padding: 18px 20px 22px; }
 fieldset[hidden] { display: none; }
 .field + .field { margin-top: 15px; }
@@ -95,7 +97,7 @@ textarea { resize: vertical; min-height: 66px; }
 .format { color: var(--accent); font: .73rem Consolas, monospace; }
 #prompt-output {
   width: calc(100% - 32px);
-  height: clamp(280px, 51vh, 540px);
+  height: clamp(260px, 48vh, 520px);
   margin: 16px 16px 0;
   padding: 14px;
   font: .85rem/1.7 Consolas, "Microsoft YaHei", monospace;

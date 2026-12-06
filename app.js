@@ -7,8 +7,12 @@ const output = document.querySelector("#prompt-output");
 const saveStatus = document.querySelector("#save-status");
 const copyStatus = document.querySelector("#copy-status");
 const progress = document.querySelector("#progress");
+const presetSelect = document.querySelector("#preset");
+const modeButtons = [...document.querySelectorAll("#output-modes button")];
+const promptBuilders = { development: buildPrompt, assets: buildAssetPrompt };
 const inputs = new Map();
 const sectionControls = [];
+let outputMode = "development";
 let revision = 0;
 
 function restoreDraft() {
@@ -66,13 +70,23 @@ function renderForm(saved) {
   showSection(0);
 }
 
-function update() {
+function renderPrompt(draft) {
   revision += 1;
-  const draft = Object.fromEntries([...inputs].map(([id, input]) => [id, input.value]));
+  output.value = promptBuilders[outputMode](draft);
+  copyStatus.textContent = outputMode === "assets"
+    ? "复制当前素材制作提示词。"
+    : "复制当前提示词到 DeepSeek。";
+}
+
+function readDraft() {
+  return Object.fromEntries([...inputs].map(([id, input]) => [id, input.value]));
+}
+
+function update() {
+  const draft = readDraft();
   const completed = Object.values(draft).filter(value => value.trim()).length;
-  output.value = buildPrompt(draft);
+  renderPrompt(draft);
   progress.textContent = `已填写 ${completed} / ${fields.length}`;
-  copyStatus.textContent = "空白字段会在提示词中标为待定。";
   try {
     if (completed) {
       localStorage.setItem(storageKey, JSON.stringify(draft));
@@ -85,13 +99,13 @@ function update() {
   }
 }
 
-function replaceFields(useExample) {
+function replaceFields(example) {
   if ([...inputs.values()].some(input => input.value.trim())) {
-    const message = useExample ? "用示例替换当前草稿？" : "清空当前草稿？";
+    const message = example ? "用示例替换当前草稿？" : "清空当前草稿？";
     if (!window.confirm(message)) return;
   }
   for (const field of fields) {
-    inputs.get(field.id).value = useExample ? field.example : "";
+    inputs.get(field.id).value = example?.[field.id] ?? "";
   }
   showSection(0);
   update();
@@ -101,7 +115,7 @@ async function copyPrompt() {
   const copyRevision = revision;
   try {
     await navigator.clipboard.writeText(output.value);
-    if (copyRevision === revision) copyStatus.textContent = "已复制，可粘贴到 DeepSeek。";
+    if (copyRevision === revision) copyStatus.textContent = "已复制当前提示词。";
   } catch {
     // Some browsers restrict clipboard access for local files.
     if (copyRevision !== revision) return;
@@ -114,15 +128,32 @@ async function copyPrompt() {
       // Keep the text selected for manual copying.
     }
     copyStatus.textContent = copied
-      ? "已复制，可粘贴到 DeepSeek。"
+      ? "已复制当前提示词。"
       : "已选中文字，请按 Ctrl+C 或 ⌘C 复制。";
   }
 }
 
 renderForm(restoreDraft());
+for (const [id, preset] of Object.entries(presets)) {
+  presetSelect.add(new Option(preset.name, id));
+}
+for (const button of modeButtons) {
+  button.addEventListener("click", () => {
+    outputMode = button.dataset.mode;
+    for (const option of modeButtons) {
+      option.setAttribute("aria-pressed", String(option === button));
+    }
+    renderPrompt(readDraft());
+    output.scrollTop = 0;
+  });
+}
 form.addEventListener("input", update);
 form.addEventListener("submit", event => event.preventDefault());
-document.querySelector("#sample").addEventListener("click", () => replaceFields(true));
-document.querySelector("#clear").addEventListener("click", () => replaceFields(false));
+document.querySelector("#sample").addEventListener("click", () => {
+  const example = presets[presetSelect.value]
+    ?? Object.fromEntries(fields.map(field => [field.id, field.example]));
+  replaceFields(example);
+});
+document.querySelector("#clear").addEventListener("click", () => replaceFields(null));
 document.querySelector("#copy").addEventListener("click", copyPrompt);
 update();

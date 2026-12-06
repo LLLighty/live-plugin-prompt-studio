@@ -7,6 +7,7 @@
   <title>直播插件提示词工作台</title>
   <link rel="stylesheet" href="style.css">
   <script src="prompt.js" defer></script>
+  <script src="presets.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -18,9 +19,13 @@
     <section class="intro" aria-labelledby="title">
       <div>
         <h1 id="title">把直播玩法写成<br><em>可开发的提示词</em></h1>
-        <p>填写规则、边界情况、美术和主播人设，再把右侧生成的开发提示词交给 DeepSeek。</p>
+        <p>从直播互动、主播应对到素材叠放，把同一套设计生成开发提示词和素材制作提示词。</p>
       </div>
       <div class="actions">
+        <label class="visually-hidden" for="preset">选择玩法示例</label>
+        <select id="preset">
+          <option value="stars">弹幕点亮星图</option>
+        </select>
         <button type="button" id="sample">载入示例</button>
         <button type="button" id="clear">清空表单</button>
       </div>
@@ -36,8 +41,12 @@
       </section>
       <section class="panel preview" aria-labelledby="preview-title">
         <div class="panel-head">
-          <h2 id="preview-title">DeepSeek 提示词</h2>
+          <h2 id="preview-title">提示词预览</h2>
           <span class="format">Markdown</span>
+        </div>
+        <div id="output-modes" class="switcher" role="group" aria-label="输出类型">
+          <button type="button" data-mode="development" aria-pressed="true">插件开发</button>
+          <button type="button" data-mode="assets" aria-pressed="false">素材制作</button>
         </div>
         <label class="visually-hidden" for="prompt-output">生成的提示词</label>
         <textarea id="prompt-output" readonly spellcheck="false"></textarea>
