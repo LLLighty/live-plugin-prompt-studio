@@ -89,6 +89,54 @@ fieldset[hidden] { display: none; }
 .note-ideas { margin-top: 6px; font-size: .78rem; color: var(--muted); }
 .note-ideas summary { width: fit-content; cursor: pointer; color: var(--accent); }
 .note-ideas p { margin: 6px 0 0; }
+.settings-intro, #setting-status { margin: 0 0 12px; color: var(--muted); font-size: .78rem; }
+.setting-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 0 14px;
+}
+.setting-group legend { margin-bottom: 7px; font-size: .84rem; font-weight: 700; }
+.setting-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.setting-option input {
+  appearance: none;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border-color: var(--muted);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.setting-option input::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.setting-option input:checked { background: var(--accent); border-color: var(--accent); }
+.setting-option input:checked::before { transform: translateX(12px); background: #171d11; }
+.custom-option-row { display: flex; gap: 5px; grid-column: 1 / -1; }
+.custom-option-row .setting-option { flex: 1; min-width: 0; }
+.custom-setting label { display: block; margin: 4px 0; font-size: .82rem; }
+.custom-setting-controls { display: flex; gap: 8px; }
+#setting-status { margin: 5px 0 0; min-height: 1.2em; }
 input, textarea {
   display: block;
   width: 100%;

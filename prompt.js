@@ -72,13 +72,14 @@ function formatBrief(draft, fieldIds) {
 }
 
 function buildPrompt(draft) {
+  const configSection = formatConfiguration(draft.config?.enabled);
   return `# 直播互动插件开发任务
 
 你是一名游戏系统策划和直播互动插件开发者。请把下方需求落实为可运行、可试玩的 MVP。使用中文说明，并给出完整源码、启动方法和验收步骤。
 
 玩家角色只有观众和主播。先确认关键矛盾和缺项，对【待定】给出可调整的原型默认值。遵循已填的平台与交付要求。现有插件改版应先读取项目代码，沿用实际公式、接口和事件行为。缺少平台接口资料时，标记待对接部分，并用本地事件模拟器验证；已有可用接口时沿用现有实现。
 
-${formatBrief(draft)}
+${formatBrief(draft)}${configSection}
 
 ## 开发与验收要求
 
@@ -87,6 +88,16 @@ ${formatBrief(draft)}
 3. 新项目交付可运行文件和启动方式，改版交付变更文件和验证步骤。按目标平台明确设置界面进入方式、参数默认值、保存与恢复行为，以及与直播画面共享的状态。
 4. 按指定画布验证坐标、点击命中、图层和 UI 安全区。按素材清单给出路径、格式和推荐尺寸。若提供了附件作为默认素材，把文件打包进插件并直接加载，另提供自定义上传与恢复默认；附件缺失时标出缺少的文件。
 5. 按已声明的边界情况提供验收用例，覆盖适用的重复触发、事件竞争、断线、刷新及主播应急操作。用前置条件、操作、预期状态和反馈描述每个用例。`;
+}
+
+function formatConfiguration(enabled) {
+  if (!Array.isArray(enabled) || !enabled.length) return "";
+  const options = enabled.map(name => `- ${name}`).join("\n");
+  return `\n\n## 主播可配置项
+
+在主播设置界面为以下项目分别提供可编辑控件。沿用需求中已有的默认值和限制，写清何时生效及刷新后如何恢复。开关、数值、文本、下拉和上传控件按配置类型选择。对输入范围和文件格式做校验，给出恢复默认值的操作。验证修改设置后对直播画面或触发行为的影响。
+
+${options}`;
 }
 
 function buildAssetPrompt(draft) {

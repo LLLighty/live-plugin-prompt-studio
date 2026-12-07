@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="prompt.js" defer></script>
   <script src="presets.js" defer></script>
+  <script src="config-options.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -35,7 +36,20 @@
           <span id="progress" class="muted"></span>
         </div>
         <nav id="sections" aria-label="设计表单分组"></nav>
-        <form id="design" autocomplete="off"></form>
+        <form id="design" autocomplete="off">
+          <fieldset id="configuration" hidden>
+            <p class="settings-intro">勾选要开放给主播调整的项目。只有勾选项会追加到「插件开发」提示词中的设置清单。表单中已写明的需求仍会保留。</p>
+            <div id="setting-options"></div>
+            <div class="custom-setting">
+              <label for="setting-name">新增配置项</label>
+              <div class="custom-setting-controls">
+                <input id="setting-name" maxlength="80" placeholder="例如：面饼撕下音效">
+                <button type="button" id="add-setting">添加</button>
+              </div>
+              <p id="setting-status" role="status"></p>
+            </div>
+          </fieldset>
+        </form>
       </section>
       <section class="panel preview" aria-labelledby="preview-title">
         <div class="panel-head">
