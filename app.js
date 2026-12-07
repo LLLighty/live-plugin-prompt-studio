@@ -51,6 +51,12 @@ function renderForm(saved) {
       const label = document.createElement("label");
       label.htmlFor = field.id;
       label.textContent = field.label;
+      if (field.notesOnly) {
+        const badge = document.createElement("span");
+        badge.className = "note-badge";
+        badge.textContent = "仅作策划笔记";
+        label.append(" ", badge);
+      }
 
       const hint = document.createElement("p");
       hint.id = `${field.id}-hint`;
@@ -62,6 +68,16 @@ function renderForm(saved) {
       input.value = typeof saved[field.id] === "string" ? saved[field.id] : "";
       inputs.set(field.id, input);
       wrapper.append(label, hint, input);
+      if (field.notesOnly) {
+        const ideas = document.createElement("details");
+        ideas.className = "note-ideas";
+        const summary = document.createElement("summary");
+        summary.textContent = "梳理思路";
+        const guidance = document.createElement("p");
+        guidance.textContent = field.ideas;
+        ideas.append(summary, guidance);
+        wrapper.append(ideas);
+      }
       fieldset.append(wrapper);
     }
     form.append(fieldset);
@@ -137,6 +153,7 @@ renderForm(restoreDraft());
 for (const [id, preset] of Object.entries(presets)) {
   presetSelect.add(new Option(preset.name, id));
 }
+presetSelect.add(new Option(fields.find(field => field.id === "name").example, "stars"));
 for (const button of modeButtons) {
   button.addEventListener("click", () => {
     outputMode = button.dataset.mode;
